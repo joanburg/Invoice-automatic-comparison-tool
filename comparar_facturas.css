@@ -1,0 +1,1000 @@
+:root {
+    --font-sans: Arial, Helvetica, sans-serif;
+
+    --text-primary: #1a1a1a;
+    --text-secondary: #555;
+    --text-muted: #999;
+    --text-danger: #e53e3e;
+
+    --border: #e0e0e0;
+    --border-strong: #bbb;
+    --border-accent: #de107f;
+    --accent-hover: #ae1064;
+
+    --surface-1: #f0f0f0;
+    --surface-2: #fafafa;
+
+    --radius: 8px;
+    --radius-sm: 6px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background: #f4f4f4;
+}
+
+.contenedor {
+    width: 1300px;
+    max-width: 90%;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor > * {
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   BOTÓN DE AYUDA (centrado, estilo pill)
+   ============================================ */
+.helpBtn {
+    display: block;
+    margin: 0 auto 40px;
+    padding: 0.6rem 1.4rem;
+    background-color: var(--text-primary);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .15s ease;
+}
+
+.helpBtn:hover {
+    background-color: #333;
+}
+
+.helpBtn:active {
+    transform: scale(0.97);
+}
+
+/* ============================================
+   MODAL DE AYUDA
+   ============================================ */
+#miModal {
+    width: 640px;
+    max-width: 85vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+#miModal::backdrop {
+    background: rgba(0,0,0,.5);
+}
+
+#miModal h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+#miModal p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.btnCerrar {
+    display: block;
+    margin: 24px auto 0;
+    padding: 0.6rem 1.6rem;
+    background-color: var(--text-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.btnCerrar:hover {
+    background-color: #333;
+}
+
+/* ============================================
+   SUBIDA DE PDF
+   ============================================ */
+.subida {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+input[type=file] {
+    display: none;
+}
+
+.boton {
+    display: inline-block;
+    background: var(--border-accent);
+    color: white;
+    padding: 12px 25px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color .2s ease, transform .15s ease;
+}
+
+.boton:hover {
+    background: var(--accent-hover);
+}
+
+.boton:active {
+    transform: scale(0.98);
+}
+
+#nombreArchivo {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ============================================
+   BÚSQUEDA DE ENVÍO
+   ============================================ */
+.wrap {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    font-family: var(--font-sans);
+}
+
+.nota {
+    padding: 0 1rem 1rem;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Fila con el input de búsqueda: centrada como grupo */
+#campoSeguimiento {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+#campoSeguimiento .field {
+    width: 100%;
+    max-width: 320px;
+}
+
+#numSeg {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    text-align: center;
+}
+
+.btn-add {
+    display: block;
+    margin: 1rem auto 1.5rem;
+    background-color: var(--border-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .15s ease;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-add:active {
+    transform: scale(0.98);
+}
+
+/* Grid de datos del envío: se adapta automáticamente al número de campos */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 1.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+input, select {
+    box-sizing: border-box;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: white;
+    width: 100%;
+}
+
+input:disabled, select:disabled {
+    background: var(--surface-1);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,120,215,0.25);
+    border-color: var(--border-accent);
+}
+
+.err {
+    font-size: 12px;
+    color: var(--text-danger);
+    text-align: center;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.parte_pdf {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.resultado {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+#textoResultado {
+    margin-top: 15px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    min-height: 220px;
+    overflow: auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#tablaComparaciones {
+    margin-top: 15px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    min-height: 220px;
+    white-space: pre-wrap;
+    /* Sin overflow propio: así el scroll es el de la página y la cabecera (thead)
+       puede quedarse fija arriba (position: sticky) al desplazarse por la tabla.
+       Un overflow auto/scroll aquí crearía un contenedor de scroll que "atraparía"
+       la cabecera y rompería el sticky. */
+    overflow: visible;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.desglose-cabecera {
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.desglose-bloque {
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 3px solid var(--border-accent);
+}
+
+.desglose-bloque:last-child {
+    margin-bottom: 0;
+}
+
+.desglose-bloque h4 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+}
+
+.desglose-fuente {
+    display: flex;
+    gap: 10px;
+    padding: 2px 0;
+    font-size: 13px;
+}
+
+.fuente-label {
+    flex: 0 0 110px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.fuente-valor {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+/* Nota atenuada */
+.dato-nd {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #miModal {
+        padding: 24px 20px;
+    }
+}
+
+nav {
+  background-color: #007bff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu-horizontal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-horizontal li {
+  margin: 0 15px;
+}
+
+.menu-horizontal a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 15px;
+  display: inline-block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   BOTONES DE FILTRO DE LA TABLA
+   ============================================ */
+.botonFiltro {
+    background: white;
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    margin: 4px 6px 4px 0;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+
+.botonFiltro:hover {
+    background: var(--surface-1);
+    border-color: var(--border-accent);
+}
+
+.botonFiltro:active {
+    transform: scale(0.97);
+}
+
+.botonFiltro.activo {
+    background: var(--border-accent);
+    border-color: var(--border-accent);
+    color: white;
+}
+
+.resultado {
+    text-align: center;
+}
+
+#textoResultado,
+#tablaComparaciones {
+    text-align: left;
+}
+
+#diferenciaTotalInfo {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#tituloTabla {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* ============================================
+   CABECERA DE LA TABLA (caption)
+   ============================================ */
+#tablaComparaciones caption {
+    line-height: 1.3;
+    white-space: normal;
+}
+
+#tablaComparaciones caption p {
+    margin: 2px 0;
+}
+
+#tituloTabla {
+    font-weight: bold;
+    font-size: 20px;
+    margin: 0 0 4px;
+}
+
+#diferenciaTotalInfo,
+#elementosTotales {
+    margin: 2px 0;
+}
+
+.oculto {
+    display: none;
+}
+
+#lineaFiltrosBtn {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.separacionHeaderTabla {
+    margin-top: 10px;
+}
+
+/* ============================================
+   DIFERENCIA DE PRECIO (favor / contra)
+   ============================================ */
+#tablaComparaciones td.dif-favor,
+#tablaComparaciones tr:hover td.dif-favor {
+    color: #2e7d32 !important;
+    font-weight: 600;
+}
+
+#tablaComparaciones td.dif-contra,
+#tablaComparaciones tr:hover td.dif-contra {
+    color: var(--text-danger) !important;
+    font-weight: 600;
+}
+
+/* ============================================
+   RESUMEN DE DIFERENCIAS (tarjetas favor / contra / balance)
+   ============================================ */
+.resumen-dif {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.dif-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 130px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: white;
+}
+
+.dif-card__label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.dif-card__valor {
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Tarjeta "a favor": verde */
+.dif-card--favor {
+    border-color: #2e7d32;
+    background: #f1f8f2;
+}
+.dif-card--favor .dif-card__valor {
+    color: #2e7d32;
+}
+
+/* Tarjeta "a contra": rojo */
+.dif-card--contra {
+    border-color: var(--text-danger);
+    background: #fdf1f1;
+}
+.dif-card--contra .dif-card__valor {
+    color: var(--text-danger);
+}
+
+/* Tarjeta balance: neutra; el color del valor lo pone el JS según el signo */
+.dif-card--total {
+    border-color: var(--border-strong);
+    background: var(--surface-1);
+}
+.dif-card__valor.es-favor  { color: #2e7d32; }
+.dif-card__valor.es-contra { color: var(--text-danger); }
+
+.dif-explicacion {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 4px 0 0;
+}
+
+#tablaComparaciones .btn-ver-productos,
+#tablaComparaciones tr:hover td .btn-ver-productos {
+    display: inline-block;
+    background-color: var(--border-accent);
+    color: white !important;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color .2s ease, transform .15s ease;
+}
+
+#tablaComparaciones .btn-ver-productos:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-ver-productos:active {
+    transform: scale(0.98);
+}
+
+#tablaComparaciones .grupo-cabecera {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: bold;
+}
+
+/*CABECERA FLOTANTE (sticky) AL HACER SCROLL*/
+#tablaComparaciones thead {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+#tablaComparaciones thead th {
+    background: var(--surface-1);
+}
+
+/* ============================================
+   ANOTACIONES / INFORMES COMPARTIDOS
+   ============================================ */
+.anotaciones-botones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Modales de anotaciones y reclamaciones: mismo look que #miModal */
+#modalAnotacionesLista,
+#modalAnotacionCrear,
+#modalReclamaciones,
+#modalReclamacionCorreo,
+#modalReclamacionesHechas {
+    width: 680px;
+    max-width: 90vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 32px 36px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+#modalAnotacionesLista::backdrop,
+#modalAnotacionCrear::backdrop,
+#modalReclamaciones::backdrop,
+#modalReclamacionCorreo::backdrop,
+#modalReclamacionesHechas::backdrop {
+    background: rgba(0,0,0,.5);
+}
+
+#modalAnotacionesLista h2,
+#modalAnotacionCrear h2,
+#modalReclamaciones h2,
+#modalReclamacionCorreo h2,
+#modalReclamacionesHechas h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+/* --- Lista de anotaciones --- */
+#anotacionesLista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.anotacion-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    background: var(--surface-2);
+    text-align: left;
+}
+
+/* Anotación marcada como obsoleta: atenuada y en gris */
+.anotacion-card--obsoleta {
+    border-left-color: var(--text-muted);
+    opacity: 0.6;
+}
+.anotacion-card--obsoleta .anotacion-titulo {
+    text-decoration: line-through;
+}
+
+.anotacion-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.anotacion-titulo {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.anotacion-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.anotacion-obsoleta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.anotacion-borrar {
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-danger);
+    font-size: 12px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.anotacion-borrar:hover {
+    background: #fdeaea;
+    border-color: var(--text-danger);
+}
+
+.anotacion-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 4px 0 8px;
+}
+
+.anotacion-contenido {
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: pre-wrap;   /* respeta saltos de línea del contenido */
+    word-break: break-word;
+}
+
+/* --- Formulario de creación --- */
+.anotacion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+    text-align: left;
+}
+
+.anotacion-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.anotacion-campo > span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.anotacion-campo input,
+.anotacion-campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: var(--font-sans);
+}
+
+.anotacion-campo textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.anotacion-form-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Los botones de acción del formulario van en línea, no centrados como .btnCerrar por defecto */
+.anotacion-form-acciones .btnCerrar {
+    margin: 0;
+}
+
+#anotacionCrearErr:not(:empty) {
+    color: var(--text-danger);
+    font-size: 13px;
+}
+
+/* --- Modal de confirmación (borrar, etc.) --- */
+#modalConfirmar {
+    width: 420px;
+    max-width: 90vw;
+    border: none;
+    border-radius: 12px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 45px rgba(0,0,0,.35);
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+/* Backdrop más oscuro para que resalte sobre el modal de la lista que hay debajo */
+#modalConfirmar::backdrop {
+    background: rgba(0,0,0,.55);
+}
+
+.modal-confirmar-texto {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 22px;
+    text-align: center;
+}
+
+.modal-confirmar-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-confirmar-acciones .btnCerrar {
+    margin: 0;
+}
+
+/* Botón de acción destructiva en rojo */
+.modal-confirmar-peligro {
+    background: var(--text-danger);
+}
+.modal-confirmar-peligro:hover {
+    background: #c53030;
+    border:none;
+}
+
+#btncrearanot {
+    margin-top: 10px;
+    padding:1rem;
+    border:none;
+}
+
+#btnveranot {
+    margin-top: 10px;
+    padding:1rem;
+    border:none;
+}
+
+.seccion_reclamar {
+    margin-top: 20px;
+}
+
+/* --- Elegir agencia a la que reclamar --- */
+.reclamacion-agencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 20px;
+}
+
+.reclamacion-agencia {
+    min-width: 130px;
+}
+
+/* --- Formulario de reclamación --- */
+/* El campo "De" es informativo: la cuenta remitente la fija el servidor y aquí
+   solo se muestra, por eso va atenuado en vez de parecer editable. */
+#reclamacionRemitente:disabled {
+    background: var(--bg-muted, #f2f2f2);
+    color: var(--text-secondary, #666);
+    cursor: not-allowed;
+}
+
+#reclamacionCuerpo {
+    min-height: 220px;
+    resize: vertical;
+}
+
+/* Fila del botón de adjuntar + resumen de lo seleccionado */
+.reclamacion-adjuntar-fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Algo más discreto que los botones de acción principales: adjuntar es opcional */
+.reclamacion-adjuntar {
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+.reclamacion-adjuntos {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.reclamacion-adjunto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+    padding: 6px 10px;
+    background: var(--bg-muted, #f2f2f2);
+    border-radius: 6px;
+}
+
+.reclamacion-adjunto-quitar {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary, #666);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.reclamacion-adjunto-quitar:hover {
+    background: rgba(0,0,0,.08);
+    color: #c0392b;
+}
+
+/* --- Historial de reclamaciones hechas --- */
+#btnVerReclamaciones {
+    margin-left: 10px;
+    border:none;
+}
+
+#reclamacionesHechasLista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+/* Las que no llegaron a salir se marcan en rojo: siguen guardadas, pero puede
+   hacer falta reenviarlas a mano. */
+.reclamacion-card--fallida {
+    border-left: 4px solid #c0392b;
+}
+
+.reclamacion-estado {
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+    white-space: nowrap;
+}
+
+.reclamacion-asunto {
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+/* Los correos pueden ser largos: se limita la altura y se hace scroll dentro de
+   la tarjeta, para que la lista siga siendo ojeable. */
+.reclamacion-cuerpo {
+    white-space: pre-wrap;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.reclamacion-meta-adjuntos {
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+    margin-top: 8px;
+}
+
+.reclamacion-error-envio {
+    font-size: 13px;
+    color: #c0392b;
+    margin-top: 8px;
+    word-break: break-word;
+}
+
+#btnReclamar {
+    border: none;
+}
