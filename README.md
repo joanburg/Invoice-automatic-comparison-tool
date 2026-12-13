@@ -166,3 +166,8 @@ reviewed before adapting the module to another environment.
 - Presenting discrepancies through an interactive web interface.
 - Integrating an existing application with PDF utilities and SMTP.
 - Documenting assumptions and handling incomplete operational data.
+
+## License
+
+This project's original code is licensed under the [MIT License](LICENSE).
+External dependencies remain subject to their respective licenses.
